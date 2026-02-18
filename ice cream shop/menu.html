@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ice Cream Paradise - Menu</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<header>
+    <div class="logo">🍦 Ice Cream Paradise</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="menu-hero">
+    <div class="menu-hero-content">
+        <h1>Our Delicious Menu 🍨</h1>
+        <p>Choose your favorite flavor</p>
+    </div>
+</section>
+
+
+<section class="menu-container">
+
+    <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb" alt="Chocolate">
+        <h3>Chocolate Blast</h3>
+        <p>Rich Chocolate Flavor</p>
+        <p class="price">₹120</p>
+        <button onclick="addToCart(120)">Add to Cart</button>
+    </div>
+
+    <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1497032628192-86f99bcd76bc" alt="Strawberry">
+        <h3>Strawberry Dream</h3>
+        <p>Fresh Strawberry Taste</p>
+        <p class="price">₹110</p>
+        <button onclick="addToCart(110)">Add to Cart</button>
+    </div>
+
+    <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1505253758473-96b7015fcd40" alt="Vanilla">
+        <h3>Vanilla Classic</h3>
+        <p>Classic Vanilla Scoop</p>
+        <p class="price">₹100</p>
+        <button onclick="addToCart(100)">Add to Cart</button>
+    </div>
+
+</section>
+
+<section class="cart">
+    <h2>🛒 Your Cart</h2>
+    <p>Total Items: <span id="itemCount">0</span></p>
+    <p>Total Price: ₹<span id="totalPrice">0</span></p>
+</section>
+<button onclick="goToCheckout()" class="checkout-btn">
+    Proceed to Checkout
+</button>
+
+<footer>
+    <p>© 2026 Ice Cream Paradise | Designed with ❤️</p>
+</footer>
+
+<script>
+let total = 0;
+let count = 0;
+
+function addToCart(price) {
+    total += price;
+    count++;
+
+    document.getElementById("totalPrice").innerText = total;
+    document.getElementById("itemCount").innerText = count;
+
+    localStorage.setItem("totalPrice", total);
+    localStorage.setItem("itemCount", count);
+}
+
+function goToCheckout() {
+    if(count === 0){
+        alert("Your cart is empty 🛒");
+    } else {
+        window.location.href = "checkout.html";
+    }
+}
+</script>
+
+
+
+</body>
+</html>

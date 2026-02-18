@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout - Ice Cream Paradise</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">🍦 Ice Cream Paradise</div>
+</header>
+
+<section class="checkout">
+    <h2>🧾 Order Summary</h2>
+
+    <p>Total Items: <span id="items"></span></p>
+    <p>Total Price: ₹<span id="price"></span></p>
+
+    <h3>Enter Your Details</h3>
+    <form onsubmit="confirmOrder(event)">
+        <input type="text" placeholder="Your Name" required>
+        <input type="text" placeholder="Address" required>
+        <button type="submit">Confirm Order</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 Ice Cream Paradise</p>
+</footer>
+
+<script>
+document.getElementById("items").innerText = localStorage.getItem("itemCount");
+document.getElementById("price").innerText = localStorage.getItem("totalPrice");
+
+function confirmOrder(event){
+    event.preventDefault();
+    alert("🎉 Your Order Has Been Placed Successfully!");
+    localStorage.clear();
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
